@@ -29,10 +29,4 @@ All of these are in **index.html**. Search for the section name (for example `RE
 | Add a new tab                 | Add `<a href="#news">News</a>` to the tab bar and a `<section class="panel" id="tab-news">…</section>` in `<main>` |
 | Change a colour               | Edit the colour codes at the top of `css/style.css` (section 1) |
 
-## Editing on GitHub
 
-1. Open the file on github.com and click the pencil icon (Edit).
-2. Make your change and click **Commit changes**.
-3. The live site updates within 1–2 minutes. Do a hard refresh if you still see the old version.
-
-Tip: keep photos small (under about 500 KB) so the site loads fast.
