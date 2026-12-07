@@ -13,6 +13,20 @@ images/icons/           The small hobby icons
 .nojekyll               Tells GitHub Pages to serve files as they are (leave it)
 ```
 
+## Preview and publish
+
+**Preview:** double-click `index.html` to open it in your browser. After editing a file, save it and refresh the page to see the change.
+
+**Publish:** the live site updates automatically from the `main` branch. Commit your changes and push them:
+
+```
+git add .
+git commit -m "Describe what you changed"
+git push
+```
+
+The site usually shows the new version within a minute or two. If it doesn't, check the **Actions** tab on GitHub to see whether the deploy finished.
+
 ## How to make common changes
 
 All of these are in **index.html**. Search for the section name (for example `RESEARCH`), and follow the `EDIT` and `COPY` comments.
