@@ -1,345 +1,218 @@
 <!DOCTYPE html>
+<!--
+  index.html — all the TEXT of the website lives here.
+  Look for the "EDIT" and "COPY" comments to change or add things.
+  The look is in css/style.css, the tabs code in js/main.js,
+  and pictures in the images/ folder. See README.md for a guide.
+-->
 <html lang="en">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Sonam Tshering Gurung</title>
-<meta name="claude:search" content="A personal portfolio website for a computational earth scientist, topped by an illustrated Himalayan mountain scene with a reservoir and a river. Tabs switch between about, research on reservoirs, streamflow and stream temperature with a model-chain diagram, experience, life outside research, and contact. It reads like an academic homepage or researcher CV site.">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;800&family=Source+Sans+3:wght@400;600&display=swap" rel="stylesheet">
-<style>
-/* VOICE occasion: a researcher's personal site, calm and confident
-   IDEA a Himalayan trail map: the river runs from peaks through a reservoir to the plains, as the research does
-   PICTURE layered mountain scene at alpenglow with a dammed lake and a river, as a banner above the tabs
-   COLOUR snow white ground, glacier blue dominant, deep ridge slate support, alpenglow orange accent
-   TYPE Archivo 800 display + Source Sans 3 text
-   LAYOUT banner with name, tab bar, one panel at a time sized to about one screen; stacked on phone */
-:root{color-scheme:light dark;--bg:light-dark(#f8fafb,#0b1520);--ink:light-dark(#13212e,#e8eef3);--soft:light-dark(#4a5b69,#a8b8c5);--blue:light-dark(#1d6a8c,#5fb3d6);--slate:#1d3344;--glow:light-dark(#d9622b,#f08a52);--panel:light-dark(#ffffff,#122030);--line:light-dark(#dbe4ea,#22364a);--tint:light-dark(#e7f1f6,#10283a)}
-:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
-*{box-sizing:border-box;min-width:0}
-html{scroll-padding-top:64px}
-body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 "Source Sans 3",system-ui,sans-serif;overflow-x:clip}
-h1,h2,h3{font-family:Archivo,system-ui,sans-serif;line-height:1.05;letter-spacing:-.02em;text-wrap:balance;margin:0}
-h2{font-size:clamp(28px,3.6vw,40px);font-weight:800}
-h3{font-size:20px;font-weight:700;letter-spacing:-.01em}
-p{margin:0 0 .9em}
-a{color:var(--blue)}
-a:focus-visible,button:focus-visible{outline:3px solid var(--glow);outline-offset:3px;border-radius:6px}
-.wrap{max-width:1240px;margin:0 auto}
-.panel{padding:clamp(28px,4vw,52px) max(5vw,16px) clamp(36px,5vw,64px)}
-@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
-</style>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Sonam Tshering Gurung</title>
+  <meta name="description" content="Sonam Tshering Gurung, computational earth scientist at the University at Buffalo, studying how reservoirs shape streamflow and stream temperature.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;800&family=Source+Sans+3:wght@400;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
 
-<style>
-.hero{position:relative;height:clamp(250px,38vh,360px);overflow:hidden;background:#f3b58f}
-.hero svg{position:absolute;inset:0;width:100%;height:100%;display:block}
-.hero .txt{position:relative;z-index:2;max-width:1240px;margin:0 auto;padding:clamp(24px,4.5vw,56px) max(5vw,16px) 0}
-.hero h1{font-size:clamp(34px,5.6vw,64px);font-weight:800;color:#13212e;max-width:10em}
-.hero .role{font:600 clamp(16px,1.8vw,20px)/1.35 "Source Sans 3",sans-serif;color:#24384a;margin:12px 0 0;max-width:28em}
-.flow{stroke-dasharray:14 22;animation:flow 3s linear infinite}
-@keyframes flow{to{stroke-dashoffset:-36}}
-@media(max-width:600px){.hero{height:300px}}
-</style>
-<header class="hero" id="top">
-  <svg viewBox="0 0 1200 640" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
-    <defs>
-      <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fde3cc"/><stop offset="1" stop-color="#f3a77e"/></linearGradient>
-      <linearGradient id="far" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e9b9a8"/><stop offset="1" stop-color="#cf9c95"/></linearGradient>
-      <linearGradient id="mid" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7d8fa6"/><stop offset="1" stop-color="#4f6680"/></linearGradient>
-      <linearGradient id="near" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2f4a5f"/><stop offset="1" stop-color="#1d3344"/></linearGradient>
-      <linearGradient id="lake" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8fd0e6"/><stop offset="1" stop-color="#2f86ad"/></linearGradient>
-      <linearGradient id="fg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1a2d3c"/><stop offset="1" stop-color="#0f1d29"/></linearGradient>
-    </defs>
-    <rect width="1200" height="640" fill="url(#sky)"/>
-    <circle cx="1010" cy="150" r="46" fill="#fff4e6" opacity=".9"/>
-    <path d="M0 360 L120 300 L210 330 L330 250 L420 300 L520 230 L600 280 L700 200 L790 260 L880 170 L960 230 L1060 160 L1140 220 L1200 200 L1200 420 L0 420Z" fill="url(#far)"/>
-    <path d="M520 420 L700 170 L760 230 L850 110 L960 250 L1030 200 L1200 330 L1200 460 L520 460Z" fill="url(#mid)"/>
-    <path d="M850 110 L960 250 L905 230 L880 252 L850 222 L820 248 L800 205Z" fill="#fff"/>
-    <path d="M850 110 L960 250 L905 230Z" fill="#dfe7ef"/>
-    <path d="M700 170 L760 230 L735 222 L712 238 L690 215 L668 225Z" fill="#fff"/>
-    <path d="M1030 200 L1110 260 L1075 255 L1050 270 L1020 248 L1000 230Z" fill="#fff"/>
-    <path d="M850 110 L960 250 L1030 200 L1200 330 L1200 460 L900 460Z" fill="#000" opacity=".12"/>
-    <path d="M0 440 L140 360 L260 400 L380 330 L500 410 L560 460 L0 480Z" fill="url(#mid)" opacity=".85"/>
-    <path d="M560 470 Q700 430 860 452 Q900 470 880 490 Q720 505 580 494 Q540 484 560 470Z" fill="url(#lake)"/>
-    <path d="M600 470 Q700 452 820 462" stroke="#ffffff" stroke-width="2" fill="none" opacity=".6"/>
-    <path d="M0 500 L180 430 L330 470 L470 440 L590 492 L560 640 L0 640Z" fill="url(#near)"/>
-    <path d="M870 488 L980 430 L1100 470 L1200 440 L1200 640 L820 640Z" fill="url(#near)"/>
-    <path d="M846 480 L888 486 L900 520 L842 522Z" fill="#c9d2da"/>
-    <path d="M846 480 L888 486 L890 492 L848 486Z" fill="#eef2f5"/>
-    <path d="M870 522 C840 560 760 560 720 590 C680 620 600 620 560 640 L640 640 C680 628 740 628 780 600 C820 572 890 560 900 522Z" fill="#3f9cc4"/>
-    <path class="flow" d="M884 524 C860 562 770 566 740 594 C700 624 640 630 600 640" stroke="#d9f2fb" stroke-width="3" fill="none" stroke-linecap="round"/>
-    <path d="M0 560 Q200 520 420 580 Q520 610 560 640 L0 640Z" fill="url(#fg)"/>
-    <path d="M1200 560 Q1040 545 900 600 Q840 625 800 640 L1200 640Z" fill="url(#fg)"/>
-    <path d="M40 520 Q220 470 400 540" stroke="#13212e" stroke-width="1.5" fill="none"/>
-    <g id="flags"></g>
-  </svg>
-  <div class="txt">
-    <h1>Sonam Tshering Gurung</h1>
-    <p class="role">Computational earth scientist studying how reservoirs shape streamflow and stream temperature.</p>
-  </div>
-</header>
+  <!-- ================= BANNER ================= -->
+  <header class="hero">
+    <img class="hero-img" src="images/mountains.svg" alt="">
+    <div class="hero-text">
+      <h1>Sonam Tshering Gurung</h1>
+      <!-- EDIT: one-line description under your name -->
+      <p class="role">Computational earth scientist studying how reservoirs shape streamflow and stream temperature.</p>
+    </div>
+  </header>
 
-<style>
-.tabs{position:sticky;top:0;z-index:10;background:var(--slate);box-shadow:0 1px 0 rgba(0,0,0,.2)}
-.tabs .wrap{display:flex;flex-wrap:wrap;gap:4px;padding:8px max(5vw,16px)}
-.tabs a{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border-radius:10px;color:#bcd0de;text-decoration:none;font-weight:600;font-size:16px}
-.tabs a:hover{color:#fff;background:rgba(255,255,255,.08)}
-.tabs a[aria-current=page]{background:#f08a52;color:#13212e}
-@media(max-width:600px){.tabs .wrap{gap:2px;padding:6px 10px}.tabs a{padding:0 10px;font-size:15px;min-height:40px}}
-</style>
-<nav class="tabs" aria-label="Sections">
-  <div class="wrap">
-    <a href="#about">About</a>
-    <a href="#research">Research</a>
-    <a href="#experience">Experience</a>
-    <a href="#life">Life</a>
-    <a href="#contact">Contact</a>
-  </div>
-</nav>
+  <!-- ================= TAB BAR =================
+       Each link #NAME opens the section with id="tab-NAME" below. -->
+  <nav class="tabs" aria-label="Sections">
+    <div class="wrap">
+      <a href="#about">About</a>
+      <a href="#research">Research</a>
+      <a href="#experience">Experience</a>
+      <a href="#life">Life</a>
+      <a href="#contact">Contact</a>
+    </div>
+  </nav>
 
-<main>
-<style>
-.about .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.5fr);gap:clamp(24px,5vw,72px);align-items:start}
-.about .lead{font-size:20px;line-height:1.5}
-.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(11em,1fr));gap:12px;margin-top:6px}
-.fact{background:var(--tint);border-radius:14px;padding:14px 18px}
-.fact b{display:block;font:700 17px Archivo,sans-serif}
-.fact span{color:var(--soft);font-size:15px}
-@media(max-width:760px){.about .wrap{grid-template-columns:minmax(0,1fr);gap:16px}}
-</style>
-<section class="panel about" id="about">
-  <div class="wrap">
-    <h2>From the Himalaya to Buffalo</h2>
-    <div>
-      <p class="lead">I grew up in Nepal, a country of mountains and rivers, and I have spent my career working on the water that flows out of them.</p>
-      <p>I trained as a civil engineer and spent three years with Nepal's Department of Water Resources and Irrigation, working on the systems that carry water to farms and communities. That work showed me how much a single dam or canal can change a river downstream.</p>
-      <p>Today I am a Master's student in the Department of Earth Sciences at the University at Buffalo, building computer models of rivers to understand how reservoirs, and the way they are operated, change how much water flows and how warm it gets.</p>
-      <div class="facts">
-        <div class="fact"><b>MS, Earth Sciences</b><span>University at Buffalo</span></div>
-        <div class="fact"><b>3 years</b><span>Water Resources and Irrigation, Nepal</span></div>
-        <div class="fact"><b>BE, Civil Engineering</b><span>Undergraduate degree</span></div>
+  <main>
+
+    <!-- ================= ABOUT ================= -->
+    <section class="panel" id="tab-about">
+      <div class="wrap two-col">
+        <h2>From the Himalaya to Buffalo</h2>
+        <div>
+          <!-- EDIT: your introduction paragraphs -->
+          <p class="lead">I grew up in Nepal, a country of mountains and rivers, and I have spent my career working on the water that flows out of them.</p>
+          <p>I trained as a civil engineer and spent three years with Nepal's Department of Water Resources and Irrigation, working on the systems that carry water to farms and communities. That work showed me how much a single dam or canal can change a river downstream.</p>
+          <p>Today I am a Master's student in the Department of Earth Sciences at the University at Buffalo, building computer models of rivers to understand how reservoirs, and the way they are operated, change how much water flows and how warm it gets.</p>
+
+          <!-- Quick facts. COPY one <div class="fact">...</div> to add another. -->
+          <div class="facts">
+            <div class="fact"><b>MS, Earth Sciences</b><span>University at Buffalo</span></div>
+            <div class="fact"><b>3 years</b><span>Water Resources and Irrigation, Nepal</span></div>
+            <div class="fact"><b>BE, Civil Engineering</b><span>Undergraduate degree</span></div>
+          </div>
+        </div>
       </div>
-    </div>
-  </div>
-</section>
+    </section>
 
-<style>
-.research{background:var(--slate);color:#e8eef3}
-.research h2{color:#fff}
-.research .intro{max-width:52em;color:#bfd0dc;margin:12px 0 30px}
-.chain{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));margin-bottom:28px}
-.stn{position:relative;padding:18px 16px 16px;border-top:6px solid var(--c)}
-.stn::before{content:"";position:absolute;top:-14px;left:16px;width:22px;height:22px;border-radius:50%;background:var(--c);border:4px solid var(--slate)}
-.stn .t{font:800 21px Archivo,sans-serif;color:#fff}
-.stn .k{font-size:14px;color:#9fb6c6;font-weight:600;margin:2px 0 6px}
-.stn p{font-size:15px;color:#cfdce6;margin:0}
-.stn.ml{background:rgba(240,138,82,.12);border-radius:0 0 12px 12px}
-.cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
-.card{background:#132a3b;border:1px solid #2a4459;border-radius:16px;padding:20px}
-.card h3{color:#fff;margin-bottom:8px}
-.card p{color:#c3d3de;font-size:15.5px;margin-bottom:10px}
-.tags{display:flex;flex-wrap:wrap;gap:6px}
-.tag{font-size:13.5px;font-weight:600;padding:4px 10px;border-radius:999px;background:#1f3b50;color:#cfe6f2}
-.card.hl{border-color:#f08a52}
-.card.hl .tag{background:rgba(240,138,82,.18);color:#ffd2b8}
-@media(max-width:900px){.cards{grid-template-columns:minmax(0,1fr)}}
-@media(max-width:720px){.chain{grid-template-columns:minmax(0,1fr)}.stn{border-top:0;border-left:6px solid var(--c);padding:12px 14px 14px 22px}.stn::before{top:12px;left:-14px}.stn.ml{border-radius:0 12px 12px 0}}
-</style>
-<section class="panel research" id="research">
-  <div class="wrap">
-    <h2>Research: rivers below reservoirs</h2>
-    <p class="intro">Dams store water and release it on a schedule, changing both the flow and the temperature of the river downstream. I link land, river and temperature models into one chain to measure those effects, and I am testing machine learning to represent how reservoirs are actually operated.</p>
-    <div class="chain" aria-label="Modelling chain">
-      <div class="stn" style="--c:#7fc29b"><div class="t">CTSM</div><div class="k">Land surface</div><p>Rain, snow, soil and runoff across the basin.</p></div>
-      <div class="stn" style="--c:#5fb3d6"><div class="t">mizuRoute</div><div class="k">River routing</div><p>Carries runoff through rivers and reservoirs.</p></div>
-      <div class="stn" style="--c:#9bb4e8"><div class="t">RBM</div><div class="k">Stream temperature</div><p>Water temperature along every reach.</p></div>
-      <div class="stn ml" style="--c:#f08a52"><div class="t">LSTM</div><div class="k">Reservoir operation</div><p>A neural network learns real release decisions.</p></div>
-    </div>
-    <div class="cards">
-      <article class="card">
-        <h3>Reservoir impacts on streamflow</h3>
-        <p>How storage and release schedules change the timing and size of flows downstream, compared with a naturally flowing river.</p>
-        <div class="tags"><span class="tag">Hydrology</span><span class="tag">mizuRoute</span><span class="tag">CTSM</span></div>
-      </article>
-      <article class="card">
-        <h3>Reservoirs and stream temperature</h3>
-        <p>How releases from deep or shallow reservoir water warm or cool the river, which matters for fish and river ecosystems.</p>
-        <div class="tags"><span class="tag">RBM</span><span class="tag">Water temperature</span></div>
-      </article>
-      <article class="card hl">
-        <h3>Learning reservoir operation with LSTMs</h3>
-        <p>Rule-based schemes miss how operators really decide. I am training RNN LSTM models on observed releases to simulate operation more realistically.</p>
-        <div class="tags"><span class="tag">Machine learning</span><span class="tag">RNN / LSTM</span></div>
-      </article>
-    </div>
-  </div>
-</section>
+    <!-- ================= RESEARCH ================= -->
+    <section class="panel research" id="tab-research">
+      <div class="wrap">
+        <h2>Research: rivers below reservoirs</h2>
+        <p class="intro">Dams store water and release it on a schedule, changing both the flow and the temperature of the river downstream. I link land, river and temperature models into one chain to measure those effects, and I am testing machine learning to represent how reservoirs are actually operated.</p>
 
-<style>
-.exp .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.6fr);gap:clamp(24px,5vw,72px)}
-.tl{list-style:none;margin:0;padding:0;border-left:3px solid var(--line)}
-.tl li{position:relative;padding:0 0 26px 28px}
-.tl li:last-child{padding-bottom:0}
-.tl li::before{content:"";position:absolute;left:-11px;top:4px;width:16px;height:16px;border-radius:50%;background:var(--bg);border:3px solid var(--blue)}
-.tl li.now::before{background:var(--glow);border-color:var(--glow)}
-.when{font-weight:600;color:var(--glow);font-size:15px;white-space:nowrap}
-.tl h3{margin:4px 0 2px}
-.org{color:var(--soft);font-weight:600;margin-bottom:4px}
-.tl p{margin:0}
-.skills h3{margin:28px 0 12px}
-.chips{display:flex;flex-wrap:wrap;gap:8px}
-.chip{padding:7px 14px;border-radius:999px;border:1px solid var(--line);background:var(--panel);font-weight:600;font-size:15px}
-@media(max-width:760px){.exp .wrap{grid-template-columns:minmax(0,1fr)}.skills h3{margin-top:16px}}
-</style>
-<section class="panel exp" id="experience">
-  <div class="wrap">
-    <div class="skills">
-      <h2>Experience</h2>
-      <h3>Models and methods</h3>
-      <div class="chips">
-        <span class="chip">CTSM</span><span class="chip">mizuRoute</span><span class="chip">RBM</span><span class="chip">RNN / LSTM</span><span class="chip">Reservoir modelling</span><span class="chip">Stream temperature</span><span class="chip">Hydrology</span><span class="chip">Irrigation engineering</span>
+        <!-- Model chain. Each station picks its colour with style="--c: #hex". -->
+        <div class="chain" aria-label="Modelling chain">
+          <div class="station" style="--c:#7fc29b">
+            <div class="name">CTSM</div><div class="kind">Land surface</div>
+            <p>Rain, snow, soil and runoff across the basin.</p>
+          </div>
+          <div class="station" style="--c:#5fb3d6">
+            <div class="name">mizuRoute</div><div class="kind">River routing</div>
+            <p>Carries runoff through rivers and reservoirs.</p>
+          </div>
+          <div class="station" style="--c:#9bb4e8">
+            <div class="name">RBM</div><div class="kind">Stream temperature</div>
+            <p>Water temperature along every reach.</p>
+          </div>
+          <div class="station highlight" style="--c:#f08a52">
+            <div class="name">LSTM</div><div class="kind">Reservoir operation</div>
+            <p>A neural network learns real release decisions.</p>
+          </div>
+        </div>
+
+        <!-- Project cards. COPY one <article class="card">...</article> to add a project.
+             Add class "highlight" (class="card highlight") to give it an orange border. -->
+        <div class="cards">
+          <article class="card">
+            <h3>Reservoir impacts on streamflow</h3>
+            <p>How storage and release schedules change the timing and size of flows downstream, compared with a naturally flowing river.</p>
+            <div class="tags"><span class="tag">Hydrology</span><span class="tag">mizuRoute</span><span class="tag">CTSM</span></div>
+          </article>
+
+          <article class="card">
+            <h3>Reservoirs and stream temperature</h3>
+            <p>How releases from deep or shallow reservoir water warm or cool the river, which matters for fish and river ecosystems.</p>
+            <div class="tags"><span class="tag">RBM</span><span class="tag">Water temperature</span></div>
+          </article>
+
+          <article class="card highlight">
+            <h3>Learning reservoir operation with LSTMs</h3>
+            <p>Rule-based schemes miss how operators really decide. I am training RNN LSTM models on observed releases to simulate operation more realistically.</p>
+            <div class="tags"><span class="tag">Machine learning</span><span class="tag">RNN / LSTM</span></div>
+          </article>
+        </div>
       </div>
-    </div>
-    <ol class="tl">
-      <li class="now">
-        <div class="when">Present</div>
-        <h3>Master's student, computational earth science</h3>
-        <div class="org">Department of Earth Sciences, University at Buffalo</div>
-        <p>Modelling the effects of reservoirs and their operation on streamflow and stream temperature with a CTSM, mizuRoute and RBM model chain, and developing LSTM models of reservoir operation.</p>
-      </li>
-      <li>
-        <div class="when">3 years</div>
-        <h3>Engineer</h3>
-        <div class="org">Department of Water Resources and Irrigation, Nepal</div>
-        <p>Worked on water resources and irrigation projects in Nepal before starting graduate study.</p>
-      </li>
-      <li>
-        <div class="when">Undergraduate</div>
-        <h3>Bachelor's in Civil Engineering</h3>
-        <div class="org">Nepal</div>
-        <p>Foundation in hydraulics, hydrology and structural design.</p>
-      </li>
-    </ol>
-  </div>
-</section>
+    </section>
 
-<style>
-.life .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.6fr);gap:clamp(24px,5vw,72px);align-items:start}
-.life .lead{font-size:19px;line-height:1.5;margin-top:14px}
-.hob{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
-.hb{display:flex;gap:16px;align-items:flex-start;background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:18px}
-.hb svg{flex:none;width:52px;height:52px}
-.hb h3{margin:2px 0 6px}
-.hb p{margin:0;color:var(--soft);font-size:15.5px}
-@media(max-width:900px){.life .wrap{grid-template-columns:minmax(0,1fr);gap:16px}}
-@media(max-width:560px){.hob{grid-template-columns:minmax(0,1fr)}}
-</style>
-<section class="panel life" id="life">
-  <div class="wrap">
-    <div>
-      <h2>Beyond research</h2>
-      <p class="lead">Away from the models, I like to be outdoors, behind a camera, or with the people who matter most to me.</p>
-    </div>
-    <div class="hob">
-      <div class="hb">
-        <svg viewBox="0 0 52 52" aria-hidden="true"><rect width="52" height="52" rx="14" fill="#e7f1f6"/><path d="M8 40 L22 18 L29 28 L34 22 L44 40Z" fill="#1d6a8c"/><path d="M22 18 L26 24 L22 23 L19 25Z" fill="#fff"/><circle cx="39" cy="14" r="4" fill="#f08a52"/></svg>
-        <div><h3>Trekking</h3><p>Getting out on mountain trails, a love that started in the hills of Nepal.</p></div>
+    <!-- ================= EXPERIENCE ================= -->
+    <section class="panel" id="tab-experience">
+      <div class="wrap two-col">
+        <div class="skills">
+          <h2>Experience</h2>
+          <h3>Models and methods</h3>
+          <!-- Skills. COPY one <span class="chip">...</span> to add a skill. -->
+          <div class="chips">
+            <span class="chip">CTSM</span>
+            <span class="chip">mizuRoute</span>
+            <span class="chip">RBM</span>
+            <span class="chip">RNN / LSTM</span>
+            <span class="chip">Reservoir modelling</span>
+            <span class="chip">Stream temperature</span>
+            <span class="chip">Hydrology</span>
+            <span class="chip">Irrigation engineering</span>
+          </div>
+        </div>
+
+        <!-- Timeline, newest first. COPY one <li>...</li> to add a role.
+             class="now" gives the dot an orange fill for your current role. -->
+        <ol class="timeline">
+          <li class="now">
+            <div class="when">Present</div>
+            <h3>Master's student, computational earth science</h3>
+            <div class="org">Department of Earth Sciences, University at Buffalo</div>
+            <p>Modelling the effects of reservoirs and their operation on streamflow and stream temperature with a CTSM, mizuRoute and RBM model chain, and developing LSTM models of reservoir operation.</p>
+          </li>
+          <li>
+            <div class="when">3 years</div>
+            <h3>Engineer</h3>
+            <div class="org">Department of Water Resources and Irrigation, Nepal</div>
+            <p>Worked on water resources and irrigation projects in Nepal before starting graduate study.</p>
+          </li>
+          <li>
+            <div class="when">Undergraduate</div>
+            <h3>Bachelor's in Civil Engineering</h3>
+            <div class="org">Nepal</div>
+            <p>Foundation in hydraulics, hydrology and structural design.</p>
+          </li>
+        </ol>
       </div>
-      <div class="hb">
-        <svg viewBox="0 0 52 52" aria-hidden="true"><rect width="52" height="52" rx="14" fill="#fdeadf"/><rect x="9" y="17" width="34" height="23" rx="5" fill="#13212e"/><rect x="18" y="13" width="12" height="6" rx="2" fill="#13212e"/><circle cx="26" cy="28.5" r="7.5" fill="#5fb3d6"/><circle cx="26" cy="28.5" r="3.5" fill="#1d3344"/><circle cx="37" cy="21.5" r="1.8" fill="#f08a52"/></svg>
-        <div><h3>Photography</h3><p>Capturing the landscapes, people and places I come across along the way.</p></div>
+    </section>
+
+    <!-- ================= LIFE (HOBBIES) ================= -->
+    <section class="panel" id="tab-life">
+      <div class="wrap two-col">
+        <div>
+          <h2>Beyond research</h2>
+          <p class="lead" style="margin-top:14px">Away from the models, I like to be outdoors, behind a camera, or with the people who matter most to me.</p>
+        </div>
+
+        <!-- Hobbies. COPY one <div class="hobby">...</div> to add a hobby.
+             To use a photo instead of the icon, put it in images/ and change src,
+             e.g. src="images/my-trek.jpg" -->
+        <div class="hobbies">
+          <div class="hobby">
+            <img src="images/icons/trekking.svg" alt="">
+            <div><h3>Trekking</h3><p>Getting out on mountain trails, a love that started in the hills of Nepal.</p></div>
+          </div>
+          <div class="hobby">
+            <img src="images/icons/photography.svg" alt="">
+            <div><h3>Photography</h3><p>Capturing the landscapes, people and places I come across along the way.</p></div>
+          </div>
+          <div class="hobby">
+            <img src="images/icons/football.svg" alt="">
+            <div><h3>Football</h3><p>Playing and watching soccer, and the friendships that come with it.</p></div>
+          </div>
+          <div class="hobby">
+            <img src="images/icons/family.svg" alt="">
+            <div><h3>Family and friends</h3><p>Spending time with family and friends, near and far, is what keeps me grounded.</p></div>
+          </div>
+        </div>
       </div>
-      <div class="hb">
-        <svg viewBox="0 0 52 52" aria-hidden="true"><rect width="52" height="52" rx="14" fill="#e6f4ea"/><circle cx="26" cy="26" r="15" fill="#fff" stroke="#13212e" stroke-width="2"/><path d="M26 19 L32.5 23.7 L30 31.3 L22 31.3 L19.5 23.7Z" fill="#13212e"/><path d="M26 11 V19 M32.5 23.7 L40.3 21 M30 31.3 L35 38 M22 31.3 L17 38 M19.5 23.7 L11.7 21" stroke="#13212e" stroke-width="2"/></svg>
-        <div><h3>Football</h3><p>Playing and watching soccer, and the friendships that come with it.</p></div>
+    </section>
+
+    <!-- ================= CONTACT ================= -->
+    <section class="panel contact" id="tab-contact">
+      <div class="wrap two-col">
+        <div>
+          <h2>Let's talk about rivers</h2>
+          <p>I am happy to hear about research collaborations, PhD and job opportunities, or anything to do with reservoirs, hydrology and water in the Himalaya.</p>
+        </div>
+
+        <!-- Links. COPY one <a class="link">...</a> to add one (e.g. Google Scholar later).
+             href = where it goes, the <span> = the text shown on the right. -->
+        <div class="links">
+          <a class="link" href="mailto:sonamtsh@buffalo.edu">University email <span>sonamtsh@buffalo.edu</span></a>
+          <a class="link" href="mailto:sonamtsheringgurung@gmail.com">Personal email <span>sonamtsheringgurung@gmail.com</span></a>
+          <a class="link" href="https://www.linkedin.com/in/sonam-gurung-00274719b/">LinkedIn <span>sonam-gurung</span></a>
+          <a class="link" href="https://github.com/SonamTgurung">GitHub <span>SonamTgurung</span></a>
+        </div>
       </div>
-      <div class="hb">
-        <svg viewBox="0 0 52 52" aria-hidden="true"><rect width="52" height="52" rx="14" fill="#fff3d6"/><circle cx="18" cy="19" r="5.5" fill="#d9622b"/><circle cx="34" cy="19" r="5.5" fill="#1d6a8c"/><circle cx="26" cy="25" r="4.5" fill="#2f9e57"/><path d="M8 41 C8 31 28 31 28 41Z" fill="#d9622b"/><path d="M24 41 C24 31 44 31 44 41Z" fill="#1d6a8c"/><path d="M18 42 C18 34 34 34 34 42Z" fill="#2f9e57"/></svg>
-        <div><h3>Family and friends</h3><p>Spending time with family and friends, near and far, is what keeps me grounded.</p></div>
-      </div>
-    </div>
-  </div>
-</section>
+    </section>
 
-<style>
-.contact{background:var(--blue);color:#fff}
-:root[data-theme=dark] .contact{background:#164e68}
-@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .contact{background:#164e68}}
-.contact .wrap{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(24px,5vw,72px);align-items:center}
-.contact h2{color:#fff}
-.contact p{color:#e3f1f7;font-size:18px;margin-top:14px}
-.links{display:grid;gap:10px}
-.lk{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:4px 12px;min-height:56px;padding:12px 20px;border-radius:14px;background:rgba(255,255,255,.12);color:#fff;text-decoration:none;font-weight:600;border:1px solid rgba(255,255,255,.25)}
-.lk:hover{background:rgba(255,255,255,.22)}
-.lk span{color:#d4ebf5;font-weight:400;overflow-wrap:anywhere}
-@media(max-width:760px){.contact .wrap{grid-template-columns:minmax(0,1fr)}}
-</style>
-<section class="panel contact" id="contact">
-  <div class="wrap">
-    <div>
-      <h2>Let's talk about rivers</h2>
-      <p>I am happy to hear about research collaborations, PhD and job opportunities, or anything to do with reservoirs, hydrology and water in the Himalaya.</p>
-    </div>
-    <div class="links">
-      <a class="lk" href="mailto:sonamtsh@buffalo.edu">University email <span>sonamtsh@buffalo.edu</span></a>
-      <a class="lk" href="mailto:sonamtsheringgurung@gmail.com">Personal email <span>sonamtsheringgurung@gmail.com</span></a>
-      <a class="lk" href="https://www.linkedin.com/in/sonam-gurung-00274719b/">LinkedIn <span>sonam-gurung</span></a>
-      <a class="lk" href="https://github.com/SonamTgurung">GitHub <span>SonamTgurung</span></a>
-    </div>
-  </div>
-</section>
-</main>
+  </main>
 
-<style>
-.foot{padding:20px max(5vw,16px);background:var(--slate);color:#9fb6c6;font-size:15px}
-.foot .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px}
-</style>
-<footer class="foot">
-  <div class="wrap">
-    <span>Sonam Tshering Gurung · Department of Earth Sciences, University at Buffalo</span>
-  </div>
-</footer>
+  <!-- ================= FOOTER ================= -->
+  <footer class="footer">
+    <div class="wrap">Sonam Tshering Gurung · Department of Earth Sciences, University at Buffalo</div>
+  </footer>
 
-<script>
-{
-  const g = document.getElementById('flags');
-  const cols = ['#2a6fdb','#ffffff','#d8342b','#2f9e57','#f2c230'];
-  let out = '';
-  for (let i = 0; i < 15; i++) {
-    const t = (i + 0.5) / 15;
-    const x = (1-t)*(1-t)*40 + 2*(1-t)*t*220 + t*t*400;
-    const y = (1-t)*(1-t)*520 + 2*(1-t)*t*470 + t*t*540;
-    out += `<path d="M${x-9} ${y} L${x+9} ${y} L${x+2} ${y+20}Z" fill="${cols[i%5]}" opacity=".95"/>`;
-  }
-  g.innerHTML = out;
-
-  const ids = ['about','research','experience','life','contact'];
-  const panels = ids.map(id => document.getElementById(id));
-  const links = [...document.querySelectorAll('.tabs a')];
-  const nav = document.querySelector('.tabs');
-  const show = (scroll) => {
-    const h = location.hash.slice(1);
-    const cur = ids.includes(h) ? h : 'about';
-    panels.forEach(p => { p.hidden = p.id !== cur; });
-    links.forEach(a => {
-      if (a.getAttribute('href') === '#' + cur) a.setAttribute('aria-current', 'page');
-      else a.removeAttribute('aria-current');
-    });
-    if (scroll && nav.getBoundingClientRect().top < 0) {
-      window.scrollTo({ top: nav.offsetTop, behavior: 'auto' });
-    }
-  };
-  links.forEach(a => a.addEventListener('click', e => {
-    e.preventDefault();
-    const id = a.getAttribute('href').slice(1);
-    if (location.hash !== '#' + id) history.replaceState(null, '', '#' + id);
-    show(true);
-  }));
-  window.addEventListener('hashchange', () => show(true));
-  show(false);
-}
-</script>
+  <script src="js/main.js"></script>
 </body>
 </html>

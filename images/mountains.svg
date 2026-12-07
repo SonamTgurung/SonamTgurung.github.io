@@ -1,0 +1,49 @@
+<!-- Banner illustration: Himalayan peaks, reservoir, river and prayer flags -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 100 1200 440" preserveAspectRatio="xMidYMid slice">
+  <style>.flow{stroke-dasharray:14 22;animation:flow 3s linear infinite}@keyframes flow{to{stroke-dashoffset:-36}}@media (prefers-reduced-motion:reduce){.flow{animation:none}}</style>
+    <defs>
+      <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fde3cc"/><stop offset="1" stop-color="#f3a77e"/></linearGradient>
+      <linearGradient id="far" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e9b9a8"/><stop offset="1" stop-color="#cf9c95"/></linearGradient>
+      <linearGradient id="mid" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7d8fa6"/><stop offset="1" stop-color="#4f6680"/></linearGradient>
+      <linearGradient id="near" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2f4a5f"/><stop offset="1" stop-color="#1d3344"/></linearGradient>
+      <linearGradient id="lake" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8fd0e6"/><stop offset="1" stop-color="#2f86ad"/></linearGradient>
+      <linearGradient id="fg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1a2d3c"/><stop offset="1" stop-color="#0f1d29"/></linearGradient>
+    </defs>
+    <rect width="1200" height="640" fill="url(#sky)"/>
+    <circle cx="1010" cy="150" r="46" fill="#fff4e6" opacity=".9"/>
+    <path d="M0 360 L120 300 L210 330 L330 250 L420 300 L520 230 L600 280 L700 200 L790 260 L880 170 L960 230 L1060 160 L1140 220 L1200 200 L1200 420 L0 420Z" fill="url(#far)"/>
+    <path d="M520 420 L700 170 L760 230 L850 110 L960 250 L1030 200 L1200 330 L1200 460 L520 460Z" fill="url(#mid)"/>
+    <path d="M850 110 L960 250 L905 230 L880 252 L850 222 L820 248 L800 205Z" fill="#fff"/>
+    <path d="M850 110 L960 250 L905 230Z" fill="#dfe7ef"/>
+    <path d="M700 170 L760 230 L735 222 L712 238 L690 215 L668 225Z" fill="#fff"/>
+    <path d="M1030 200 L1110 260 L1075 255 L1050 270 L1020 248 L1000 230Z" fill="#fff"/>
+    <path d="M850 110 L960 250 L1030 200 L1200 330 L1200 460 L900 460Z" fill="#000" opacity=".12"/>
+    <path d="M0 440 L140 360 L260 400 L380 330 L500 410 L560 460 L0 480Z" fill="url(#mid)" opacity=".85"/>
+    <path d="M560 470 Q700 430 860 452 Q900 470 880 490 Q720 505 580 494 Q540 484 560 470Z" fill="url(#lake)"/>
+    <path d="M600 470 Q700 452 820 462" stroke="#ffffff" stroke-width="2" fill="none" opacity=".6"/>
+    <path d="M0 500 L180 430 L330 470 L470 440 L590 492 L560 640 L0 640Z" fill="url(#near)"/>
+    <path d="M870 488 L980 430 L1100 470 L1200 440 L1200 640 L820 640Z" fill="url(#near)"/>
+    <path d="M846 480 L888 486 L900 520 L842 522Z" fill="#c9d2da"/>
+    <path d="M846 480 L888 486 L890 492 L848 486Z" fill="#eef2f5"/>
+    <path d="M870 522 C840 560 760 560 720 590 C680 620 600 620 560 640 L640 640 C680 628 740 628 780 600 C820 572 890 560 900 522Z" fill="#3f9cc4"/>
+    <path class="flow" d="M884 524 C860 562 770 566 740 594 C700 624 640 630 600 640" stroke="#d9f2fb" stroke-width="3" fill="none" stroke-linecap="round"/>
+    <path d="M0 560 Q200 520 420 580 Q520 610 560 640 L0 640Z" fill="url(#fg)"/>
+    <path d="M1200 560 Q1040 545 900 600 Q840 625 800 640 L1200 640Z" fill="url(#fg)"/>
+    <path d="M40 520 Q220 470 400 540" stroke="#13212e" stroke-width="1.5" fill="none"/>
+    <!-- prayer flags -->
+    <path d="M43.0 516.8 L61.0 516.8 L54.0 536.8Z" fill="#2a6fdb"/>
+    <path d="M67.0 511.2 L85.0 511.2 L78.0 531.2Z" fill="#ffffff"/>
+    <path d="M91.0 506.7 L109.0 506.7 L102.0 526.7Z" fill="#d8342b"/>
+    <path d="M115.0 503.2 L133.0 503.2 L126.0 523.2Z" fill="#2f9e57"/>
+    <path d="M139.0 500.8 L157.0 500.8 L150.0 520.8Z" fill="#f2c230"/>
+    <path d="M163.0 499.5 L181.0 499.5 L174.0 519.5Z" fill="#2a6fdb"/>
+    <path d="M187.0 499.2 L205.0 499.2 L198.0 519.2Z" fill="#ffffff"/>
+    <path d="M211.0 500.0 L229.0 500.0 L222.0 520.0Z" fill="#d8342b"/>
+    <path d="M235.0 501.9 L253.0 501.9 L246.0 521.9Z" fill="#2f9e57"/>
+    <path d="M259.0 504.8 L277.0 504.8 L270.0 524.8Z" fill="#f2c230"/>
+    <path d="M283.0 508.8 L301.0 508.8 L294.0 528.8Z" fill="#2a6fdb"/>
+    <path d="M307.0 513.9 L325.0 513.9 L318.0 533.9Z" fill="#ffffff"/>
+    <path d="M331.0 520.0 L349.0 520.0 L342.0 540.0Z" fill="#d8342b"/>
+    <path d="M355.0 527.2 L373.0 527.2 L366.0 547.2Z" fill="#2f9e57"/>
+    <path d="M379.0 535.5 L397.0 535.5 L390.0 555.5Z" fill="#f2c230"/>
+  </svg>
