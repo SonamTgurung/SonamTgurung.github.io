@@ -2,28 +2,31 @@
 <!--
   index.html — all the TEXT of the website lives here.
   Look for the "EDIT" and "COPY" comments to change or add things.
-  The look is in css/style.css, the tabs code in js/main.js,
-  and pictures in the images/ folder. See README.md for a guide.
+  The look is in css/style.css, the tabs code in js/main.js, the river drawn
+  down each section in js/river.js, and pictures in the images/ folder. See README.md for a guide.
 -->
 <html lang="en">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Sonam Tshering Gurung</title>
-  <meta name="description" content="Sonam Tshering Gurung, computational earth scientist at the University at Buffalo, studying how reservoirs shape streamflow and stream temperature.">
+  <meta name="description" content="Sonam Tshering Gurung, Master's student in computational earth science at the University at Buffalo, studying how reservoirs shape streamflow and stream temperature.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;800&family=Source+Sans+3:wght@400;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;800&family=Fraunces:ital,wght@1,400&family=Source+Sans+3:wght@400;600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
 
   <!-- ================= BANNER ================= -->
   <header class="hero">
-    <img class="hero-img" src="images/mountains.svg" alt="">
+    <!-- EDIT: banner photo. A wide photo with calm sky or water on the left works best.
+         (The old drawn banner is still in images/mountains.svg.) -->
+    <img class="hero-img" src="images/lake-powell.jpg" alt="">
+    <p class="hero-credit">Lake Powell, Arizona · my photo</p>
     <div class="hero-text">
       <h1>Sonam Tshering Gurung</h1>
       <!-- EDIT: one-line description under your name -->
-      <p class="role">Computational earth scientist studying how reservoirs shape streamflow and stream temperature.</p>
+      <p class="role">Master's student in computational earth science, studying how reservoirs shape streamflow and stream temperature.</p>
     </div>
   </header>
 
@@ -44,7 +47,11 @@
     <!-- ================= ABOUT ================= -->
     <section class="panel" id="tab-about">
       <div class="wrap two-col">
-        <h2>From the Himalaya to Buffalo</h2>
+        <div>
+          <!-- Each section has a small river label above its heading (class="reach"). -->
+          <p class="reach">Source</p>
+          <h2>From the Himalaya to Buffalo</h2>
+        </div>
         <div>
           <!-- EDIT: your introduction paragraphs -->
           <p class="lead">I grew up in Nepal, a country of mountains and rivers, and I have spent my career working on the water that flows out of them.</p>
@@ -64,7 +71,9 @@
     <!-- ================= RESEARCH ================= -->
     <section class="panel research" id="tab-research">
       <div class="wrap">
-        <h2>Research: rivers below reservoirs</h2>
+        <p class="reach">Reservoir</p>
+        <h2>Research</h2>
+        <h3 class="subhead">Main focus: rivers below reservoirs</h3>
         <p class="intro">Dams store water and release it on a schedule, changing both the flow and the temperature of the river downstream. I link land, river and temperature models into one chain to measure those effects, and I am testing machine learning to represent how reservoirs are actually operated.</p>
 
         <!-- Model chain. Each station picks its colour with style="--c: #hex". -->
@@ -108,6 +117,28 @@
             <div class="tags"><span class="tag">Machine learning</span><span class="tag">RNN / LSTM</span></div>
           </article>
         </div>
+
+        <!-- Other projects. COPY one <article class="card">...</article> to add a project.
+             The <span class="status"> is the label in the corner: "In progress", "Published", ...
+             The picture is optional: put it in images/research/ and delete the <a class="card-img">...</a> line if there is none. -->
+        <h3 class="subhead">Other projects</h3>
+        <div class="cards cards-2">
+          <article class="card">
+            <a class="card-img" href="images/research/landslide-study-area.jpg"><img src="images/research/landslide-study-area.jpg" alt="Map of the Mai–Jogmai watershed in Ilam, eastern Nepal, showing terrain, the main rivers and mapped landslides, most of them in the north of the basin, with a locator map of Nepal" loading="lazy"></a>
+            <span class="status">In progress</span>
+            <h3>Landslide susceptibility in eastern Nepal</h3>
+            <p>Mapping where landslides are most likely in the Mai–Jogmai watershed in Ilam, using slope units, satellite-mapped landslides and machine learning (random forest and gradient boosting), tested with spatial cross-validation and explained with SHAP.</p>
+            <div class="tags"><span class="tag">Landslides</span><span class="tag">Machine learning</span><span class="tag">Google Earth Engine</span><span class="tag">GIS</span></div>
+          </article>
+
+          <article class="card">
+            <a class="card-img" href="images/research/coastal-california-study-area.jpg"><img src="images/research/coastal-california-study-area.jpg" alt="Map of the study area: the coastal counties of California from Del Norte to San Diego with the shoreline highlighted, a close-up of the San Francisco Bay Area, and a locator map of the United States" loading="lazy"></a>
+            <span class="status">In progress</span>
+            <h3>Multi-hazard risk along the California coast</h3>
+            <p>With Subash Poudel, I am helping build a multi-hazard risk index that combines coastal flooding, sea-level rise and post-wildfire debris flows with exposure, social vulnerability and adaptive capacity. It maps risk at 1 km and along the shoreline to show how it varies within counties and under future sea-level rise.</p>
+            <div class="tags"><span class="tag">Multi-hazard risk</span><span class="tag">Sea-level rise</span><span class="tag">Post-fire debris flow</span><span class="tag">GIS</span></div>
+          </article>
+        </div>
       </div>
     </section>
 
@@ -115,6 +146,7 @@
     <section class="panel" id="tab-experience">
       <div class="wrap two-col">
         <div class="skills">
+          <p class="reach">Downstream</p>
           <h2>Experience</h2>
           <h3>Models and methods</h3>
           <!-- Skills. COPY one <span class="chip">...</span> to add a skill. -->
@@ -159,6 +191,7 @@
     <section class="panel" id="tab-life">
       <div class="wrap two-col">
         <div>
+          <p class="reach">Tributaries</p>
           <h2>Beyond research</h2>
           <p class="lead" style="margin-top:14px">Away from the models, I like to be outdoors, behind a camera, or with the people who matter most to me.</p>
         </div>
@@ -190,6 +223,7 @@
     <section class="panel contact" id="tab-contact">
       <div class="wrap two-col">
         <div>
+          <p class="reach">Confluence</p>
           <h2>Let's talk about water</h2>
           <p>I am happy to hear about research collaborations, PhD and job opportunities, or anything to do with water: hydrology, rivers and reservoirs, water resources and hydraulics, and the models we use to understand them, from process-based simulations to machine learning and AI.</p>
         </div>
@@ -213,5 +247,6 @@
   </footer>
 
   <script src="js/main.js"></script>
+  <script src="js/river.js"></script>
 </body>
 </html>
